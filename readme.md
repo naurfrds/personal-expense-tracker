@@ -11,6 +11,6 @@
 - [ ] Kondisional ketika input tanggal tidak valid
 - [ ] Kondisional ketika setiap kategori per harinya melebihi 999 (ini perlu kah?)
 ### Edit
-- [ ] Buat fungsi edit
+- [x] Buat fungsi edit
 ### Exit
-- [ ] Buat fungsi exit
+- [x] Buat fungsi exit
