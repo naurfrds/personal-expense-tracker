@@ -17,17 +17,142 @@ vector<data_transaksi> transaksi = {};
 
 void view() {
     for(data_transaksi elemen : transaksi){
-        cout << "==========\n";
+        cout << "==============================\n";
         cout << "ID\t\t\t: " << elemen.id << endl;
         cout << "Kategori\t: " << elemen.kategori << endl;
         cout << "Tanggal\t\t: " << elemen.tanggal << endl;
         cout << "Nominal\t\t: " << elemen.nominal << endl;
     }
-    cout << "==========\n";
+    cout << "==============================\n";
     return;
 }
 
 void edit(){
+    string id;
+    cout << "Masukkan ID transaksi: ";
+    cin >> id;
+    bool found = false;
+    int i=0;
+    while(!found&&i<transaksi.size()){
+        if(transaksi[i].id==id){
+            found = true;
+            break;
+        }
+        i++;
+    }
+    if(found){
+        cout << "Data ditemukan!";
+        cout << "==============================\n";
+        cout << "ID\t\t\t: " << transaksi[i].id << endl;
+        cout << "Kategori\t: " << transaksi[i].kategori << endl;
+        cout << "Tanggal\t\t: " << transaksi[i].tanggal << endl;
+        cout << "Nominal\t\t: " << transaksi[i].nominal << endl;
+        cout << "==============================\n";
+        cout << "Pilih bagian yang ingin diedit: \n";
+        cout << "1. Kategori\n";
+        cout << "2. Tanggal\n";
+        cout << "3. Nominal\n";
+        cout << "4. Hapus data\n";
+        int option;
+        cin >> option;
+        if(1<=option&&option<=4){
+            switch(option){
+                case 1 :{
+                    cout << "=== KATEGORI ===" << endl;
+                    cout << "1. Makanan" << endl;
+                    cout << "2. Belanja" << endl;
+                    cout << "3. Transportasi" << endl;
+                    cout << "4. Uang saku" << endl;
+                    cout << "5. Lainnya" << endl;
+                    cout << "Pilih kategori: ";
+
+                    int kategori;
+                    cin >> kategori;
+                    string opsi_kategori[] = {"", "Makanan", "Belanja", "Transportasi", "Uang saku", "Lainnya"};
+                    if(1<=kategori&&kategori<=5){
+                        if(opsi_kategori[kategori]==transaksi[i].kategori){
+                            cout << "Kategori tidak berubah!\n";
+                            return;
+                        }
+                            transaksi[i].kategori=opsi_kategori[kategori];
+                            transaksi[i].id[8]=transaksi[i].kategori[0];
+                            cout << "Data berhasil diubah!\n";                        
+                    }else{
+                        cout << "Pilihan tidak valid! " << endl;
+                        return;
+                    }
+                    break;
+                }
+                case 2:{
+                    cout << "Masukkan tanggal transaksi (DD/MM/YYYY): ";
+                    string tanggal;
+                    cin >> tanggal;
+                    if(transaksi[i].tanggal==tanggal){
+                        cout << "Tanggal tidak berubah!\n";
+                        return;
+                    }
+                    int kategori;
+                    string opsi_kategori[] = {"", "Makanan", "Belanja", "Transportasi", "Uang saku", "Lainnya"};
+                    for(int j=0; j<6; j++){
+                        if(opsi_kategori[j]==transaksi[i].kategori){
+                            kategori=j;
+                            break;
+                        }
+                    }
+
+                    //menghapus yang lama
+                    int hari  = stoi(transaksi[i].tanggal.substr(0, 2));
+                    int bulan = stoi(transaksi[i].tanggal.substr(3, 2));
+                    int tahun = stoi(transaksi[i].tanggal.substr(6, 4));
+                    count_per_category[hari][bulan][tahun][kategori]--;
+                    transaksi[i].id.erase(0, 8);
+
+                    //menambahkan yang baru
+                    transaksi[i].tanggal=tanggal;
+                    hari  = stoi(transaksi[i].tanggal.substr(0, 2));
+                    bulan = stoi(transaksi[i].tanggal.substr(3, 2));
+                    tahun = stoi(transaksi[i].tanggal.substr(6, 4));
+                    count_per_category[hari][bulan][tahun][kategori]++;
+                    string tanggal_tanpa_garing = tanggal; //garing means garis miring :v
+                    tanggal_tanpa_garing.erase(2, 1);
+                    tanggal_tanpa_garing.erase(4, 1);
+
+                    transaksi[i].id = tanggal_tanpa_garing + transaksi[i].id;
+
+                    break;
+                }
+                case 3:{
+                    cout << "Masukkan nominal yang baru: ";
+                    int nominal;
+                    cin >> nominal;
+                    if(transaksi[i].nominal==nominal){
+                        cout << "Nominal tidak berubah!\n";
+                        return;
+                    }
+                    transaksi[i].nominal=nominal;
+                    cout << "Data berhasil diubah!\n";
+                    break;
+                }
+                case 4:{
+                    cout << "Yakin ingin menghapus data? \n";
+                    cout << "Pilih (y/n): ";
+                    char pilihan;
+                    cin >> pilihan;
+                    if(pilihan=='y'){
+                        transaksi.erase(transaksi.begin()+i);
+                    }else{
+                        "Data tidak jadi dihapus\n";
+                    }
+                }
+            }
+        }else{
+            cout << "Input tidak valid!";
+            return;
+        }
+    }else{
+        cout << "Data tidak ditemukan!";
+        return;
+    }
     return;
 }
 
@@ -47,7 +172,7 @@ void input() {
     cin >> nominal;
     cout << "Nominal transaksi: Rp." << nominal << ",00" << endl;
     // dibikin syarat agar nominal itu angka
-    hasil.nominal=nominal;
+    hasil.nominal = nominal;
     
     cout << "=== KATEGORI ===" << endl;
     cout << "1. Makanan" << endl;
@@ -97,11 +222,13 @@ void exit(){
 void menu() {
     int pilihan;
     
-    cout << "\n=== PILIH MENU ===" << endl;
+    cout << "=== PILIH MENU ===" << endl;
     cout << "1. Lihat Transaksi" << endl;
     cout << "2. Input Transaksi" << endl;
     cout << "3. Edit Transaksi" << endl;
     cout << "4. Keluar" << endl;
+
+    cout << "Pilih menu: ";
     cin >> pilihan;
     
     switch(pilihan) {
