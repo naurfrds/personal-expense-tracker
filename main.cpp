@@ -16,17 +16,102 @@ struct data_transaksi{
 
 vector<data_transaksi> transaksi = {};
 
-void view() {
-    for(data_transaksi elemen : transaksi){
-        cout << "==============================\n";
-        cout << "ID\t\t: " << elemen.id << endl;
-        cout << "Kategori\t: " << elemen.kategori << endl;
-        cout << "Tanggal\t\t: " << elemen.tanggal << endl;
-        cout << "Nominal\t\t: " << elemen.nominal << endl;
-        cout<<	"jenis\t\t: " <<elemen.jenis<<endl;
-    }
+void tampilkan_transaksi(data_transaksi elemen) {		//fungsi menampilkantransaksi
     cout << "==============================\n";
-    return;
+    cout << "ID\t\t: " << elemen.id << endl;
+    cout << "Kategori\t: " << elemen.kategori << endl;
+    cout << "Tanggal\t\t: " << elemen.tanggal << endl;
+    cout << "Nominal\t\t: " << elemen.nominal << endl;
+    cout << "Jenis\t\t: " << elemen.jenis << endl;
+}
+
+void view_tahun() {//fungsi untuk melihat transaksi berdasarkan tahunnya
+    int tahun;
+
+    cout << "Masukkan tahun: ";
+    cin >> tahun;
+    bool found = false;
+    cout << "\nTRANSAKSI TAHUN " << tahun << endl;
+
+    for(data_transaksi elemen : transaksi) {
+        int tahun_transaksi = stoi(elemen.tanggal.substr(6, 4));
+
+        if(tahun_transaksi == tahun) {
+            tampilkan_transaksi(elemen);
+            found = true;
+        }
+    }
+
+    if(!found) {
+        cout << "Tidak ada transaksi pada tahun tersebut!\n";
+    }
+
+    cout << "==============================\n";
+}
+
+
+void view_bulan() {//fungsi untuk melihat transaksi berdasarkan bulan dan tahunnya
+    int bulan, tahun;
+
+    cout << "Masukkan bulan (1-12): ";
+    cin >> bulan;
+    if(bulan < 1 || bulan > 12) {
+        cout << "Bulan tidak valid!\n";
+        return;
+    }
+    cout << "Masukkan tahun: ";
+    cin >> tahun;
+
+    bool found = false;
+
+    cout << "\nTRANSAKSI BULAN " << bulan
+         << " TAHUN " << tahun << endl;
+
+    for(data_transaksi elemen : transaksi) {
+        int bulan_transaksi = stoi(elemen.tanggal.substr(3, 2));	 /*variabel bulan_transaksi berdasarkan 2 karakter setelah
+																	   3 karakter pertama dari elemen.tanggal*/
+        int tahun_transaksi = stoi(elemen.tanggal.substr(6, 4));	//konsepnya sama kayak yg bulan
+
+        if(bulan_transaksi == bulan && tahun_transaksi == tahun) {   //jika bulan dan tahun yang dicari valid maka nanti ditampilkan
+            tampilkan_transaksi(elemen);
+            found = true;
+        }
+    }
+
+    if(!found) {
+        cout << "Tidak ada transaksi pada bulan tersebut!\n";
+    }
+
+    cout << "==============================\n";
+}
+
+
+void menu_view() {		//fungsi agar pengguna bisa melihat transaksi berdasarkan bulan/tahun
+    int pilihan;
+
+    cout << "\n=== LIHAT TRANSAKSI ===\n";
+    cout << "1. Berdasarkan tahun\n";
+    cout << "2. Berdasarkan bulan\n";
+    cout << "3. Kembali ke menu utama\n";
+    cout << "Pilih menu: ";
+    cin >> pilihan;
+
+    switch(pilihan) {
+        case 1:
+            view_tahun();
+            break;
+
+        case 2:
+            view_bulan();
+            break;
+
+        case 3:
+            return;
+
+        default:
+            cout << "Pilihan tidak valid!\n";
+            break;
+    }
 }
 
 void edit(){
@@ -271,7 +356,7 @@ void menu() {
     
     switch(pilihan) {
         case 1:
-            view();
+            menu_view();
             menu();
             break;
         case 2:
