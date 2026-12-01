@@ -11,6 +11,7 @@ struct data_transaksi{
     string kategori;
     string tanggal;
     string id;
+    string jenis;//jenis transaksi bisa pemasukkan atau pengeluaran
 };
 
 vector<data_transaksi> transaksi = {};
@@ -18,10 +19,11 @@ vector<data_transaksi> transaksi = {};
 void view() {
     for(data_transaksi elemen : transaksi){
         cout << "==============================\n";
-        cout << "ID\t\t\t: " << elemen.id << endl;
+        cout << "ID\t\t: " << elemen.id << endl;
         cout << "Kategori\t: " << elemen.kategori << endl;
         cout << "Tanggal\t\t: " << elemen.tanggal << endl;
         cout << "Nominal\t\t: " << elemen.nominal << endl;
+        cout<<	"jenis\t\t: " <<elemen.jenis<<endl;
     }
     cout << "==============================\n";
     return;
@@ -41,21 +43,23 @@ void edit(){
         i++;
     }
     if(found){
-        cout << "Data ditemukan!";
+        cout << "Data ditemukan!\n";
         cout << "==============================\n";
-        cout << "ID\t\t\t: " << transaksi[i].id << endl;
+        cout << "ID\t\t: " << transaksi[i].id << endl;
         cout << "Kategori\t: " << transaksi[i].kategori << endl;
         cout << "Tanggal\t\t: " << transaksi[i].tanggal << endl;
         cout << "Nominal\t\t: " << transaksi[i].nominal << endl;
+        cout<<	"jenis\t\t:" <<transaksi[i].jenis<<endl;
         cout << "==============================\n";
         cout << "Pilih bagian yang ingin diedit: \n";
         cout << "1. Kategori\n";
         cout << "2. Tanggal\n";
         cout << "3. Nominal\n";
-        cout << "4. Hapus data\n";
+        cout << "4. Jenis\n";
+        cout << "5. Hapus data\n";
         int option;
         cin >> option;
-        if(1<=option&&option<=4){
+        if(1<=option&&option<=5){
             switch(option){
                 case 1 :{
                     cout << "=== KATEGORI ===" << endl;
@@ -134,6 +138,27 @@ void edit(){
                     break;
                 }
                 case 4:{
+                    cout << "Masukkan jenis transaksi yang baru(1=pemasukkan, 2=pengeluaran): ";
+                    int jenis;
+                    cin >> jenis;
+                    string jenis_baru;
+                    if(jenis==1){
+                    	jenis_baru="Pemasukkan";
+					} else if(jenis==2){
+						jenis_baru="Pengeluaran";
+					}else{
+						cout<<"Pilihan tidak valid!\n";
+						return;
+					}
+					if(transaksi[i].jenis==jenis_baru){
+						cout<<"Jenis transaksi tidak berubah\n";
+						return;
+					}
+					transaksi[i].jenis=jenis_baru;
+					cout<<"Data berhasil diubah!\n";
+                    break;
+                }
+                case 5:{
                     cout << "Yakin ingin menghapus data? \n";
                     cout << "Pilih (y/n): ";
                     char pilihan;
@@ -160,6 +185,7 @@ void input() {
     string tanggal;
     int nominal;
     int kategori;
+    int jenis;
     string id;
     data_transaksi hasil;
     
@@ -167,6 +193,8 @@ void input() {
     cin >> tanggal;
     // dibikin syarat agar format tanggalnya harus (DD/MM/YYYY)
     hasil.tanggal = tanggal;
+    
+
     
     cout << "Input nominal: ";
     cin >> nominal;
@@ -189,6 +217,16 @@ void input() {
         cout << "Pilihan tidak valid! " << endl;
         return;
     }
+    cout<<"Pilih jenis Transaksi (1=pemasukkan, 2=pengeluaran): ";
+    cin>>jenis;
+    if(jenis==1){
+    	hasil.jenis ="Pemasukkan";
+	} else if (jenis==2){
+		hasil.jenis="pengeluaran";
+	}else{
+		cout<<"Pilihan tidak valid!"<<endl;
+		return;
+	}
 
     string tanggal_tanpa_garing = tanggal; //garing means garis miring :v
     tanggal_tanpa_garing.erase(2, 1);
